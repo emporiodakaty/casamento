@@ -1,0 +1,29 @@
+{% extends "casamento/base.html" %}
+{% block content %}
+
+<div class="position-relative d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+
+  <!-- Fundo desfocado -->
+  {% if pagina and pagina.foto_casal %}
+    <div class="w-100 h-100 position-absolute top-0 start-0">
+      <img src="{{ pagina.foto_casal.url }}" alt="Casal"
+           class="img-fluid w-100 h-100"
+           style="object-fit: cover; filter: blur(8px) brightness(0.7);">
+    </div>
+  {% endif %}
+
+  <!-- Card -->
+  <div class="card shadow-lg p-4 position-relative w-100" style="max-width: 500px; background: rgba(255,255,255,0.95); border-radius: 15px;">
+    <h2 class="text-center mb-4">💌 Confirmar Presença</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="d-grid gap-2 mt-3">
+        <button type="submit" class="btn btn-primary btn-lg">Enviar</button>
+        <a href="{% url 'index' %}" class="btn btn-outline-secondary">Voltar</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

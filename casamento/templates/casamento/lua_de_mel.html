@@ -1,0 +1,41 @@
+{% extends "casamento/base.html" %}
+{% block content %}
+
+<div class="position-relative py-5" style="min-height: 100vh;">
+  {% if pagina and pagina.foto_casal %}
+    <div class="w-100 h-100 position-absolute top-0 start-0">
+      <img src="{{ pagina.foto_casal.url }}" alt="Casal"
+           class="img-fluid w-100 h-100"
+           style="object-fit: cover; filter: blur(8px) brightness(0.6);">
+    </div>
+  {% endif %}
+
+  <div class="container position-relative">
+    <h2 class="text-center text-white mb-4">🌴 Operação Lua de Mel</h2>
+    <div class="row">
+      {% for item in items %}
+        <div class="col-12 col-md-6 mb-4">
+          <div class="card shadow h-100" style="background: rgba(255,255,255,0.95); border-radius: 12px;">
+            {% if item.imagem %}
+              <img src="{{ item.imagem.url }}" alt="{{ item.titulo }}" class="card-img-top" style="border-radius:12px 12px 0 0;">
+            {% endif %}
+            <div class="card-body">
+              <h5 class="card-title">{{ item.titulo }}</h5>
+              <p class="card-text">{{ item.descricao }}</p>
+              <a href="{% url 'lua_item' item.id %}" class="btn btn-outline-primary w-100">
+                Contribuir – R$ {{ item.preco }}
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-white">Nenhum item cadastrado.</p>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-3">
+      <a href="{% url 'index' %}" class="btn btn-outline-light">Voltar</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "casamento/base.html" %}
+{% block content %}
+
+<div class="position-relative d-flex flex-column justify-content-between" style="min-height: 100vh;">
+
+  <!-- Fundo em tela cheia -->
+  {% if pagina.foto_casal %}
+    <div class="w-100 h-100 position-absolute top-0 start-0">
+      <img src="{{ pagina.foto_casal.url }}" alt="Casal" 
+           class="img-fluid w-100 h-100" 
+           style="object-fit: cover;">
+    </div>
+  {% endif %}
+
+  <!-- Envelope central com selo animado -->
+  {% if pagina.imagem_envelope %}
+    <div class="position-relative text-center my-auto">
+      <a href="{% url 'video' %}" class="position-relative d-inline-block">
+        <img src="{{ pagina.imagem_envelope.url }}" alt="Envelope" class="img-fluid envelope-clicavel">
+        {% if pagina.selo %}
+          <img src="{{ pagina.selo.url }}" alt="Selo" class="selo-animado">
+        {% endif %}
+      </a>
+    </div>
+  {% endif %}
+
+  <!-- Botões em imagens -->
+  <div class="container text-center position-relative mb-4">
+    <div class="row g-3">
+      {% if pagina.botao1 %}
+        <div class="col-12 col-md-4">
+          <a href="{% url 'confirmar' %}">
+            <img src="{{ pagina.botao1.url }}" alt="Confirmar Presença" class="img-fluid botao-img">
+          </a>
+        </div>
+      {% endif %}
+      {% if pagina.botao2 %}
+        <div class="col-12 col-md-4">
+          <a href="{% url 'localizacao' %}">
+            <img src="{{ pagina.botao2.url }}" alt="Local" class="img-fluid botao-img">
+          </a>
+        </div>
+      {% endif %}
+      {% if pagina.botao3 %}
+        <div class="col-12 col-md-4">
+          <a href="{% url 'lua_de_mel' %}">
+            <img src="{{ pagina.botao3.url }}" alt="Operação Lua de Mel" class="img-fluid botao-img">
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

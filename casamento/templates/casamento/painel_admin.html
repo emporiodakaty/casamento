@@ -1,0 +1,69 @@
+{% extends "casamento/base.html" %}
+{% block content %}
+
+<div class="container py-5">
+  <h2 class="text-center mb-4">📊 Painel do Casamento</h2>
+
+  <div class="row text-center mb-4">
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h5>Confirmados</h5>
+        <h3 class="text-success">{{ total_confirmados }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h5>Não Confirmados</h5>
+        <h3 class="text-danger">{{ total_nao_confirmados }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h5>Itens comprados</h5>
+        <h3 class="text-info">{{ total_itens_comprados }}</h3>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h5>Total arrecadado</h5>
+        <h3 class="text-primary">R$ {{ total_contribuicoes }}</h3>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="mt-5">✅ Confirmações de presença</h4>
+  <table class="table table-striped">
+    <tr>
+      <th>Nome</th>
+      <th>Presença</th>
+      <th>Local</th>
+      <th>Data</th>
+    </tr>
+    {% for c in confirmacoes %}
+      <tr>
+        <td>{{ c.nome }}</td>
+        <td>{{ c.confirmou|yesno:"Sim,Não" }}</td>
+        <td>{{ c.localizacao }}</td>
+        <td>{{ c.criado_em|date:"d/m/Y H:i" }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <h4 class="mt-5">🎁 Itens Lua de Mel</h4>
+  <table class="table table-striped">
+    <tr>
+      <th>Item</th>
+      <th>Valor</th>
+      <th>Status</th>
+    </tr>
+    {% for i in itens %}
+      <tr>
+        <td>{{ i.titulo }}</td>
+        <td>R$ {{ i.preco }}</td>
+        <td>{% if i.foi_comprado %} ✅ Comprado {% else %} ❌ Disponível {% endif %}</td>
+      </tr>
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

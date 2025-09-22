@@ -1,0 +1,32 @@
+{% extends "casamento/base.html" %}
+{% block content %}
+
+<div class="position-relative d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+  {% if pagina and pagina.foto_casal %}
+    <div class="w-100 h-100 position-absolute top-0 start-0">
+      <img src="{{ pagina.foto_casal.url }}" alt="Casal"
+           class="img-fluid w-100 h-100"
+           style="object-fit: cover; filter: blur(10px) brightness(0.6);">
+    </div>
+  {% endif %}
+
+  <div class="card shadow-lg p-4 position-relative w-100" style="max-width: 600px; background: rgba(255,255,255,0.95); border-radius: 15px;">
+    <h3 class="text-center text-primary">{{ item.titulo }}</h3>
+    {% if item.imagem %}
+      <img src="{{ item.imagem.url }}" alt="{{ item.titulo }}" class="img-fluid rounded mb-3">
+    {% endif %}
+    <p>{{ item.descricao }}</p>
+    <h4 class="text-success">Valor: R$ {{ item.preco }}</h4>
+
+    <div class="alert alert-info text-center">
+      Para contribuir, use a chave PIX: <br>
+      <strong>{{ pix_key }}</strong>
+    </div>
+
+    <div class="text-center">
+      <a href="{% url 'lua_de_mel' %}" class="btn btn-outline-secondary">Voltar</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
